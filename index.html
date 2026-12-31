@@ -215,15 +215,14 @@ section{position:relative;z-index:2}
 #pxc{position:absolute;left:0;top:0;width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(109,76,255,.38));transition:opacity .6s}
 .px-wrap.on #pxc{opacity:0}
 .px-hint{margin-top:26px;color:var(--mute)}
-/* phone version: per-word pixel resolve */
+/* phone version: a violet marker swipes behind the three key phrases as you scroll */
 .mob #pxc{display:none}
-.mob .px-text{opacity:1}
-.mob .px-text em{background:none;color:inherit;-webkit-text-fill-color:currentColor}
-.mob .px-text .pw{position:relative;display:inline-block}
-.mob .px-text .pw .t{opacity:0;transition:opacity .35s}
-.mob .px-text em .pw .t{background:linear-gradient(100deg,#fff 10%,var(--v3) 55%,var(--v2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.mob .px-text .pw canvas{position:absolute;left:0;top:0;pointer-events:none;filter:drop-shadow(0 0 10px rgba(109,76,255,.45));transition:opacity .35s}
-.mob .px-text .pw.done .t{opacity:1}.mob .px-text .pw.done canvas{opacity:0}
+.mob .px-text{opacity:1;position:relative;z-index:0}
+.mob .mk{position:relative;white-space:nowrap}
+.mob .mk:before{content:"";position:absolute;z-index:-1;left:-.08em;right:-.08em;bottom:.06em;height:.44em;border-radius:.12em;background:linear-gradient(90deg,var(--v),var(--v2));opacity:.6;transform:scaleX(var(--m,0)) skewX(-8deg);transform-origin:left;transition:transform .16s linear}
+.mk-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.mk-tags span{font-weight:500;font-size:13px;line-height:1.2;padding:8px 13px;border-radius:99px;border:1px solid var(--gl-b);color:var(--mute);transition:background .35s,border-color .35s,color .35s}
+.mk-tags span.on{background:var(--v);border-color:var(--v);color:#fff}
 .dbento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:clamp(60px,10vh,110px);perspective:1200px}
 .dc{position:relative;border-radius:26px;border:1px solid var(--gl-b);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));padding:26px;overflow:hidden;transform-style:preserve-3d;will-change:transform}
 .dc .k{position:relative;z-index:1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--v3)}
@@ -461,7 +460,7 @@ section{position:relative;z-index:2}
 .ab2{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,110px);align-items:center}
 .pcard-wrap{position:relative;perspective:1200px;max-width:520px;width:100%;justify-self:center}
 .pcard{position:relative;aspect-ratio:4/5;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.14);transform-style:preserve-3d;will-change:transform;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 90px rgba(109,76,255,.25)}
-.pcard img{position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;object-position:42% 30%}
+.pcard img{position:absolute;inset:-5%;width:110%;max-width:none;height:110%;object-fit:cover;object-position:42% 30%}
 .rv-hud{position:absolute;left:18px;top:18px;z-index:4;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(10,8,22,.55);backdrop-filter:blur(10px);border:1px solid var(--gl-b);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--v3)}
 .rv-hud i{width:7px;height:7px;border-radius:50%;background:var(--v);box-shadow:0 0 10px var(--v);transition:background .3s,box-shadow .3s}
 .rv-hud.on i{background:#5BFF9E;box-shadow:0 0 10px #5BFF9E}
@@ -476,7 +475,7 @@ section{position:relative;z-index:2}
 .orbit:after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--v3);box-shadow:0 0 14px var(--v)}
 .badge{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(18,14,40,.78);backdrop-filter:blur(12px);border:1px solid rgba(185,168,255,.3);font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .badge svg{width:16px;height:16px;flex:none}
-.badge.b1{top:9%;left:-10%}.badge.b2{top:40%;right:-12%}.badge.b3{bottom:27%;left:-13%}
+.badge.b1{top:9%;left:-4%}.badge.b2{top:12%;right:-12%}.badge.b3{bottom:27%;left:-5%}
 .badge.v{background:linear-gradient(160deg,#8a6dff,#5a37f0);border-color:#9d86ff}
 .ab-r .lead2{font:400 clamp(28px,2.8vw,44px)/1.18 var(--disp);letter-spacing:-.03em}
 .ab-r .lead2 em{font-style:normal}
@@ -583,7 +582,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 .cs-b.p:hover{background:var(--v);border-color:var(--v);color:#fff}
 /* full case-study view */
 #caseview{--a:#2563EB;--b:#22B8F0;position:fixed;inset:0;z-index:100;visibility:hidden;background:#07051A;overflow-y:auto;overscroll-behavior:contain;clip-path:inset(50% 50% 50% 50% round 32px)}
-#caseview.k{--a:#5D4BF0;--b:#2F9BDB}#caseview.m{--a:#8A35D6;--b:#E0602F}#caseview.r{--a:#A65A35;--b:#C9A27A}#caseview.p{--a:#1E4FD8;--b:#6FA8F0}
+#caseview.k{--a:#5D4BF0;--b:#2F9BDB}#caseview.m{--a:#8A35D6;--b:#E0602F}#caseview.r{--a:#A65A35;--b:#C9A27A}#caseview.p{--a:#1E4FD8;--b:#6FA8F0}#caseview.e{--a:#5B5CEB;--b:#8FA2FF}
 /* concept app projects: phone screens instead of browser shots */
 .cv-cover{width:100%;height:auto;border-radius:28px;border:1px solid var(--gl-b)}
 .cv-phs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(36px,4.5vw,68px) clamp(16px,2.2vw,34px)}
@@ -640,23 +639,22 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
   .dbento{grid-template-columns:1fr 1fr}
   .dc.yrs{grid-row:auto;grid-column:span 2;min-height:0}
   .ct-g{grid-template-columns:1fr}
-  .badge.b1{left:-2%}.badge.b2{right:-2%}.badge.b3{left:-3%}
+  .badge.b1{left:-2%;top:4%}.badge.b2{right:-2%;top:4%}.badge.b3{left:-3%}
 }
 @media (max-width:760px){
   .hero{min-height:720px;overflow:hidden;overflow:clip}
   .h-l{top:104px;bottom:auto;display:block;z-index:3}
   .stack{font-size:clamp(38px,11.2vw,64px)}
   /* portrait sits lower and to the right so the headline reads clearly on the left */
-  .portrait{height:min(46vh,92vw);margin-left:calc(min(46vh,92vw) * -.5);bottom:128px}
+  .portrait{height:min(56vh,114vw);margin-left:calc(min(56vh,114vw) * -.5);bottom:0}
   /* keep the cutout solid so the arc never shows through the body; only the last sliver fades */
   .portrait img,.portrait .hrv-cv{-webkit-mask:linear-gradient(#000 90%,transparent 100%);mask:linear-gradient(#000 90%,transparent 100%)}
   .portrait:after{bottom:-30%;height:34%}
-  .gcard .hello{left:auto;right:12px;top:10px;transform-origin:right top;scale:.86}
-  .hrv-ui{bottom:204px;transform:translateX(-50%) scale(.88);white-space:nowrap}
-  .uband{top:52%;width:94vw;margin-left:-47vw;margin-top:-47vw;
+  /* phones: the hero is only the headline and the portrait; the job card and the water hint are left out */
+  .hrv-ui,.h-b{display:none}
+  .uband{top:calc(100% - min(56vh,114vw) * .62);width:94vw;margin-left:-47vw;margin-top:-47vw;
     -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7vw),#000 calc(100% - 7vw + 1px));mask:radial-gradient(farthest-side,transparent calc(100% - 7vw),#000 calc(100% - 7vw + 1px))}
   .thumbs,.scrl{display:none}
-  .gcard{grid-template-columns:64px 1fr;padding:14px}
   .pj{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr}
   .bx.wide{grid-column:auto}
@@ -675,14 +673,22 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
   .note{width:30%;font-size:10px}
   .toast{bottom:auto;top:56%}
   .ui{grid-template-columns:70px 1fr}
-  .send-row{flex-direction:column;align-items:flex-start}
+  .send-row{gap:16px;margin-top:26px}.send-row .sum{text-wrap:balance;font-size:15px;line-height:1.5;color:#C3BFD9}.send{width:128px;height:128px;margin-right:-4px}.send .core{width:80px;height:80px;font-size:23px}
   .pcard-wrap{max-width:360px}
   .badge{font-size:12px;padding:8px 12px}
-  .badge.b1{left:10px}.badge.b2{right:10px}.badge.b3{left:10px}
+  .badge.b1{left:10px;top:18px}.badge.b2{right:10px;top:18px}.badge.b3{left:10px}
   .orbit{inset:-3%}
-  /* "Based in Anand" card: Hello bubble moves to the empty top-right corner so it never covers the status line */
-  .dc.live{padding-top:58px}
-  .dc.live .hello{left:auto;right:14px;top:14px;transform-origin:right top;scale:.86}
+  /* "Based in Anand" card: face and place side by side, clock and button full width below; Hello sits on the top edge */
+  .dc.live{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:18px;row-gap:0;align-items:center;padding:28px 22px 22px;overflow:visible}
+  .dc.live .lv-info{display:contents}
+  .dc.live .av2{grid-area:1/1/3/2;width:84px;height:84px}
+  .dc.live .st2{grid-area:1/2;align-self:end;margin:0 0 5px}
+  .dc.live h3{grid-area:2/2;align-self:start;font-size:23px;text-wrap:balance}
+  .dc.live .clk{grid-area:3/1/4/3;margin-top:24px}
+  .dc.live .daybar{grid-area:4/1/5/3;width:100%;margin-top:12px}
+  .dc.live .tz{grid-area:5/1/6/3;margin-top:12px}
+  .dc.live .hi{grid-area:6/1/7/3;justify-content:center;margin:20px 0 0;opacity:1;transform:none}
+  .dc.live .hello{left:98px;right:auto;top:-15px;transform-origin:0 100%;scale:.9}
   /* contact: the spinning ring line crossed the copy and links on phones */
   .ring{display:none}
   /* process "build" step: let the code panel size to its content instead of cutting lines off */
@@ -841,8 +847,8 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
   <!-- ================= WORK (3D fly-through) ================= -->
   <section class="work" id="work">
     <div class="wk-tunnel"></div>
-    <div class="wk-head wrap"><div><div class="lbl" style="color:var(--v3)">Selected work</div><h2>Featured projects</h2></div><span class="wk-idx"><b id="wkn">01</b> / 05</span></div>
-    <div class="wk-titles"><div class="wk-t">QuickCRM</div><div class="wk-t">KabilHire</div><div class="wk-t">Marquee</div><div class="wk-t">Rooma</div><div class="wk-t">Plume</div></div>
+    <div class="wk-head wrap"><div><div class="lbl" style="color:var(--v3)">Selected work</div><h2>Featured projects</h2></div><span class="wk-idx"><b id="wkn">01</b> / 06</span></div>
+    <div class="wk-titles"><div class="wk-t">QuickCRM</div><div class="wk-t">KabilHire</div><div class="wk-t">Marquee</div><div class="wk-t">Rooma</div><div class="wk-t">Plume</div><div class="wk-t">eCitation</div></div>
     <div class="wk-stage" id="wkstage">
       <!-- each card opens its case study; the href is the fallback when scripts are off -->
       <a class="wk-card" href="https://quickcrm.io/" data-case="quickcrm" data-cur="Open" aria-label="Open the QuickCRM case study"><img src="images/case-quickcrm-s2.webp" alt="QuickCRM revenue calculator"><i class="sheen"></i></a>
@@ -850,6 +856,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
       <a class="wk-card" href="images/case-marquee-hero.webp" data-case="marquee" data-cur="Open" aria-label="Open the Marquee concept project"><img src="images/case-marquee-hero.webp" alt="Four screens from the Marquee app: a film player, a planned Friday night, a shared bill and a mood dial"><i class="sheen"></i></a>
       <a class="wk-card" href="images/case-rooma-top.webp" data-case="rooma" data-cur="Open" aria-label="Open the Rooma concept project"><img src="images/case-rooma-hero.webp" alt="Rooma furniture shop: the headline Take the whole room behind a sofa, with prices on each piece"><i class="sheen"></i></a>
       <a class="wk-card" href="images/case-plume-top.webp" data-case="plume" data-cur="Open" aria-label="Open the Plume concept project"><img src="images/case-plume-hero.webp" alt="Plume landing page: the headline See next quarter before it happens above a revenue dashboard in the clouds"><i class="sheen"></i></a>
+      <a class="wk-card" href="images/case-ecitation-top.webp" data-case="ecitation" data-cur="Open" aria-label="Open the eCitation client project"><img src="images/case-ecitation-hero.webp" alt="The eCitation report list in five colour themes, fanned out like the copies of a paper ticket"><i class="sheen"></i></a>
     </div>
     <div class="wk-info wrap">
       <div class="wk-i"><div class="l"><span class="n">01 — SaaS website · 2026</span><h3>QuickCRM</h3><p>A CRM website with a live demo in the hero and a calculator that puts a price on missed follow-ups.</p><div class="chips"><span class="chip">UI/UX design</span><span class="chip">Interaction</span><span class="chip">Implementation</span></div></div><a class="wk-go" href="https://quickcrm.io/" data-case="quickcrm" data-mag aria-label="View the QuickCRM case study"><span>View case study</span><b>→</b></a></div>
@@ -857,8 +864,9 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
       <div class="wk-i"><div class="l"><span class="n">03 — Mobile app concept · 2026</span><h3>Marquee</h3><p>A going-out app in liquid glass that plans your film, dinner and gig as one evening.</p><div class="chips"><span class="chip">Concept project</span><span class="chip">App design</span><span class="chip">Interaction</span></div></div><a class="wk-go" href="images/case-marquee-hero.webp" data-case="marquee" data-mag aria-label="View the Marquee concept project"><span>View project</span><b>→</b></a></div>
       <div class="wk-i"><div class="l"><span class="n">04 — Web shop concept · 2026</span><h3>Rooma</h3><p>A furniture shop where you buy the whole room from the photo, not one chair at a time.</p><div class="chips"><span class="chip">Concept project</span><span class="chip">E-commerce</span><span class="chip">Landing page</span></div></div><a class="wk-go" href="images/case-rooma-top.webp" data-case="rooma" data-mag aria-label="View the Rooma concept project"><span>View project</span><b>→</b></a></div>
       <div class="wk-i"><div class="l"><span class="n">05 — SaaS dashboard concept · 2026</span><h3>Plume</h3><p>A revenue dashboard that shows where next quarter is heading, and what you could change.</p><div class="chips"><span class="chip">Concept project</span><span class="chip">SaaS dashboard</span><span class="chip">Light and dark</span></div></div><a class="wk-go" href="images/case-plume-top.webp" data-case="plume" data-mag aria-label="View the Plume concept project"><span>View project</span><b>→</b></a></div>
+      <div class="wk-i"><div class="l"><span class="n">06 — Web app · Client work</span><h3>eCitation</h3><p>A dashboard for writing and managing traffic reports, in five colour themes.</p><div class="chips"><span class="chip">Client project</span><span class="chip">UI design</span><span class="chip">Dashboard</span></div></div><a class="wk-go" href="images/case-ecitation-top.webp" data-case="ecitation" data-mag aria-label="View the eCitation client project"><span>View project</span><b>→</b></a></div>
     </div>
-    <div class="wk-prog"><i id="wkp"></i><span style="top:-6px"></span><span style="top:calc(25% - 6px)"></span><span style="top:calc(50% - 6px)"></span><span style="top:calc(75% - 6px)"></span><span style="top:calc(100% - 6px)"></span></div>
+    <div class="wk-prog"><i id="wkp"></i><span style="top:-6px"></span><span style="top:calc(20% - 6px)"></span><span style="top:calc(40% - 6px)"></span><span style="top:calc(60% - 6px)"></span><span style="top:calc(80% - 6px)"></span><span style="top:calc(100% - 6px)"></span></div>
   </section>
 
   <!-- ================= CASE STUDIES (full write-ups live in the CASES object in the script) ================= -->
@@ -1051,12 +1059,10 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
         <div class="lbl" style="margin-bottom:22px;color:var(--v3)">Contact</div>
         <h2 class="split">Let's go <span class="grad">beyond.</span></h2>
         <p class="intro2">Have a website, product or brand that needs a designer who can also build? Build a quick brief in the panel — it turns into an email.</p>
-        <!-- EDIT: real email + Behance / Dribbble links -->
         <div class="rows">
           <a href="https://www.linkedin.com/in/parth-parmar-456955219/" target="_blank" rel="noopener"><b>LinkedIn</b><span>Connect ↗</span></a>
-          <a href="#"><b>Behance</b><span>Case studies ↗</span></a>
-          <a href="#"><b>Dribbble</b><span>Shots ↗</span></a>
-          <a href="mailto:your.email@example.com"><b>Email</b><span>your.email@example.com</span></a>
+          <a href="https://www.behance.net/parthparmar22" target="_blank" rel="noopener"><b>Behance</b><span>Case studies ↗</span></a>
+          <a href="mailto:parthu2557@gmail.com"><b>Email</b><span>parthu2557@gmail.com</span></a>
         </div>
       </div>
       <div class="composer glow" id="composer">
@@ -1070,7 +1076,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
         <div class="send-row">
           <p class="sum" id="sum">Pick what you need — I usually reply within a day.</p>
           <button class="send" id="send" type="button" data-cur="Send" aria-label="Send brief by email">
-            <svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="cpath" d="M75,75 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#cpath">Send the brief • Let's talk • </textPath></text></svg>
+            <svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="cpath" d="M75,75 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#cpath" textLength="377" lengthAdjust="spacing">Send the brief • Let's talk • </textPath></text></svg>
             <span class="core">↗</span>
           </button>
         </div>
@@ -1463,32 +1469,25 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
   (function(){
     var wrap=$('#pxw'),txt=$('#pxt'),cv=$('#pxc'),ctx=cv.getContext('2d'),resEl=$('#pxr');
     if(!wrap)return;
+    /* phones: no pinning, no pixels. A marker swipes behind each key phrase as it passes, and its tag lights up */
+    if(matchMedia('(max-width:760px)').matches){
+      var st=$('#pxs');st.classList.add('mob');$('.px-res',st).textContent='Key ideas';
+      txt.innerHTML='Good design goes <span class="mk">beyond pixels.</span> I turn complex ideas into interfaces that feel <span class="mk">obvious</span>, look sharp and are <span class="mk">ready to build.</span>';
+      var hint=$('.px-hint',st),tags=document.createElement('div');tags.className='mk-tags';tags.setAttribute('aria-hidden','true');
+      tags.innerHTML='<span>Beyond pixels</span><span>Obvious</span><span>Ready to build</span>';hint.parentNode.replaceChild(tags,hint);
+      var ms=$$('.mk',txt),ts=$$('span',tags),busy=false;txt.classList.add('on');
+      function mark(){busy=false;var vh=window.innerHeight;ms.forEach(function(m,i){
+        var k=reduce?1:Math.min(1,Math.max(0,(vh*.72-m.getBoundingClientRect().top)/(vh*.13)));
+        m.style.setProperty('--m',k.toFixed(3));ts[i].classList.toggle('on',k>.95)})}
+      function ask(){if(!busy){busy=true;requestAnimationFrame(mark)}}
+      addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);mark();
+      return;
+    }
     /* wrap words (no overflow tricks, so layout = final layout) */
     (function wrapWords(el){[].slice.call(el.childNodes).forEach(function(n){
       if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}var s=document.createElement('span');s.className='pw';s.textContent=t;f.appendChild(s)});n.parentNode.replaceChild(f,n)}
       else if(n.nodeType===1)wrapWords(n)})})(txt);
     var words=$$('.pw',txt),crisp=document.createElement('canvas'),cc=crisp.getContext('2d'),small=document.createElement('canvas'),sc=small.getContext('2d');
-    /* phones: no pinning, no hover lens. Each word starts as glowing pixels and snaps to crisp type as it scrolls in */
-    if(matchMedia('(max-width:760px)').matches){
-      $('#pxs').classList.add('mob');$('.px-hint',$('#pxs')).textContent='Each word resolves from pixels as it arrives';
-      var md=Math.min(devicePixelRatio||1,2),nDone=0;
-      words.forEach(function(w){var t=document.createElement('span');t.className='t';t.textContent=w.textContent;w.textContent='';w.appendChild(t);var c=document.createElement('canvas');w.appendChild(c);w._c=c});
-      function pdraw(w,cell){var b=w.getBoundingClientRect(),Wd=Math.ceil(b.width),Ht=Math.ceil(b.height),c=w._c;if(!Wd||!Ht)return;
-        c.width=Wd*md;c.height=Ht*md;c.style.width=Wd+'px';c.style.height=Ht+'px';
-        var src=document.createElement('canvas');src.width=Wd*md;src.height=Ht*md;var s=src.getContext('2d'),cs=getComputedStyle(w);
-        s.scale(md,md);s.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;try{s.letterSpacing=cs.letterSpacing}catch(e){}
-        s.fillStyle=w.closest('em')?'#B9A8FF':'#F4F2FF';s.fillText(w.textContent,0,Ht*.78);
-        var px=cell*md,sw=Math.max(1,Math.ceil(src.width/px)),sh=Math.max(1,Math.ceil(src.height/px)),sm=document.createElement('canvas');sm.width=sw;sm.height=sh;sm.getContext('2d').drawImage(src,0,0,sw,sh);
-        var x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(sm,0,0,sw*px,sh*px)}
-      function prime(){words.forEach(function(w){if(!w.classList.contains('done'))pdraw(w,10)})}
-      txt.classList.add('on');
-      (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){prime();
-        var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var w=e.target,o={c:10};
-          gsap.to(o,{c:1,duration:reduce?.01:.9,delay:(words.indexOf(w)%5)*.07,ease:'power2.out',onUpdate:function(){pdraw(w,Math.max(1,Math.round(o.c)))},
-            onComplete:function(){w.classList.add('done');nDone++;resEl.textContent=Math.round(4+96*nDone/words.length);if(nDone===words.length&&window.SFX&&SFX.shimmer)SFX.shimmer()}})})},{rootMargin:'0px 0px -14% 0px'});
-        words.forEach(function(w){io.observe(w)})});
-      return;
-    }
     var W=0,H=0,DPR=Math.min(devicePixelRatio||1,2),prog=0,shown=0,mx=-999,my=-999,inside=false,lensR=0,done=false,lastCell=-1,dirty=true;
     function layout(){
       var r=wrap.getBoundingClientRect();W=r.width;H=r.height;
@@ -1718,7 +1717,13 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
         ch:'Most dashboards tell you what already happened, then leave you to work out what to do. I wanted this one to look ahead: what next quarter looks like, who might leave, and which small change would help most.',
         did:[['Started with a sentence','Each page opens by telling you the news in plain words, before any chart.'],['Turned the forecast into something you can move','Three sliders show what a price, fewer cancellations or more new customers would add.'],['Put a next step beside each problem','A customer who may leave comes with the reasons and a note ready to send.'],['Designed day and night separately','Light sits in a morning sky and dark in a sunset, each with its own colours and checked contrast.']],
         shots:[['s1','Overview','Revenue, next quarter and the three customers who need a call.',1088],['s2','After sunset','The same overview in its dark theme.',1088],['s3','Reports','The board report, ready to send, beside the schedule.',1088],['s4','Customers','Every account as a small square, with one opened to show why it may leave.',1088],['s5','Forecast','Move a slider and see what it adds to next quarter.',1088],['s6','Plans','Who moved up, down, in and out this month.',1088]],
-        cover:['top','The top of the Plume landing page',1111],note:'Plume is a self-initiated concept, not a released product. Companies, people and numbers are made up. Sky photos are from Unsplash.'}
+        cover:['top','The top of the Plume landing page',1111],note:'Plume is a self-initiated concept, not a released product. Companies, people and numbers are made up. Sky photos are from Unsplash.'},
+      ecitation:{cls:'e',name:'eCitation',app:true,web:true,status:'Client project',type:'Web app dashboard',tag:'Traffic reports, off paper',
+        lead:'eCitation is a client project: a dashboard for writing and managing traffic reports on screen. I worked on the UI design: screens, popups and colour themes.',
+        ch:'A traffic report asks for a lot: the complaint, the driver, the vehicle, the place and what happened. The screens had to hold all of it and still make the next step easy to find.',
+        did:[['Gave every report one starting point','Nine report types sit in the same menu, from parking to overweight.'],['Split a long form into short parts','The side menu lists each section, and Autofill sits on the section headers.'],['Put three searches in one place','Look up a driver license, a name and date of birth, or a vehicle tag.'],['Designed five colour themes','Violet, green, yellow, navy and dark share the same layout.']],
+        shots:[['s1','Recent reports','Every report in one list, with its status and an Open button.',983],['s2','Report form','Sections on the left, fields on the right.',983],['s3','Look up','Search on the left, the selected result beside it.',983],['s4','Dark theme','The same report list in dark colours.',983]],
+        cover:['top','The eCitation report list in five colour themes',1111],note:'eCitation is client work. Names, numbers and dates in the screens are sample data.'}
     };
     var NM={quickcrm:['Home','Revenue calculator','One platform','Industries'],kabilhire:['Home','Both sides','Job listings','Features']};
     var cv=$('#caseview'),bar=$('#cvbar'),body=$('#cvin'),cur=null,from=null,busy=false;
@@ -1734,10 +1739,10 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
     });
     function img(id,s,alt,h){return '<img src="images/case-'+id+'-'+s+'.webp" alt="'+alt+'" width="'+(h?780:1600)+'" height="'+(h||1000)+'">'}
     function fill(id){
-      var d=CASES[id],nx=id==='quickcrm'?'kabilhire':'quickcrm',ap=d&&d.app;cur=id;cv.className=d.cls;cv.setAttribute('aria-label',d.name+(d.app?' concept project':' case study'));
+      var d=CASES[id],nx=id==='quickcrm'?'kabilhire':'quickcrm',ap=d&&d.app;cur=id;cv.className=d.cls;cv.setAttribute('aria-label',d.name+(d.status?' client project':d.app?' concept project':' case study'));
       $('b',bar).textContent=d.name;$('.lv',bar).hidden=!!ap;$('.lv',bar).style.display=ap?'none':'';if(!ap)$('.lv',bar).href=d.url;
       body.innerHTML='<h2>'+d.tag+'</h2><p class="ld">'+d.lead+'</p>'+
-        '<dl class="cv-meta"><div><dt>Role</dt><dd>'+(ap?'UI/UX design':'UI/UX and implementation')+'</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Type</dt><dd>'+d.type+'</dd></div>'+(ap?'<div><dt>Status</dt><dd>Concept project</dd></div>':'<div><dt>Live site</dt><dd><a href="'+d.url+'" target="_blank" rel="noopener">'+d.host+'</a></dd></div>')+'</dl>'+
+        '<dl class="cv-meta"><div><dt>Role</dt><dd>'+(ap?'UI/UX design':'UI/UX and implementation')+'</dd></div>'+(d.status?'':'<div><dt>Year</dt><dd>2026</dd></div>')+'<div><dt>Type</dt><dd>'+d.type+'</dd></div>'+(ap?'<div><dt>Status</dt><dd>'+(d.status||'Concept project')+'</dd></div>':'<div><dt>Live site</dt><dd><a href="'+d.url+'" target="_blank" rel="noopener">'+d.host+'</a></dd></div>')+'</dl>'+
         (ap?'<img class="cv-cover" src="images/case-'+id+'-'+d.cover[0]+'.webp" alt="'+d.cover[1]+'" width="1600" height="'+d.cover[2]+'">':'<div class="cv-sh"><span class="brw"><span class="bt"><i></i><i></i><i></i><em>'+d.host+'</em></span>'+img(id,'hero',d.name+' home page')+'</span></div>')+
         '<div class="cv-tx"><div><h3>The challenge</h3><p>'+d.ch+'</p></div><div><h3>What I did</h3><ul>'+d.did.map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')+'</ul></div></div>'+
         (d.web?'<div class="cv-gal full">'+d.shots.map(function(x){return '<figure><img src="images/case-'+id+'-'+x[0]+'.webp" alt="'+d.name+': '+x[1]+'" width="1440" height="'+x[3]+'"><figcaption><b>'+x[1]+'.</b> '+x[2]+'</figcaption></figure>'}).join('')+'</div><p class="cv-note">'+d.note+'</p>':ap?'<div class="cv-phs">'+d.shots.map(function(x){return '<figure><span class="pho">'+img(id,x[0],d.name+': '+x[1],1688)+'</span><figcaption><b>'+x[1]+'</b>'+x[2]+'</figcaption></figure>'}).join('')+'</div><p class="cv-note">'+d.note+'</p>':'<div class="cv-gal">'+d.shots.map(function(x){return '<figure>'+img(id,x[0],d.name+': '+x[1])+'<figcaption><b>'+x[1]+'.</b> '+x[2]+'</figcaption></figure>'}).join('')+'</div>'+
@@ -1933,7 +1938,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
   gsap.to('#ring',{rotate:360,duration:14,repeat:-1,ease:'none'});
   /* ---------- contact: brief composer -> mailto ---------- */
   (function(){
-    var EMAIL='your.email@example.com'; /* EDIT: real email */
+    var EMAIL='parthu2557@gmail.com';
     var pick=$('#pick'),sum=$('#sum'),msg=$('#msg');
     function sel(g){return $$('.opts[data-g="'+g+'"] .opt.on').map(function(b){return b.textContent})}
     function upd(){
